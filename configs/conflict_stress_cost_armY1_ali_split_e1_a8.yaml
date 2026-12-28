@@ -1,0 +1,4 @@
+# E1 flat ablation (armY1 schedule) on ali TRAIN subset at 8 applications.
+inherit: conflict_stress_cost_armY1_ali_split_e1.yaml
+env:
+  n_apps: 8

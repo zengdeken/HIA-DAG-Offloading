@@ -1,0 +1,16 @@
+# Full-v3 + annealing repair + ISO-CAPACITY width (arm "D2", the headline arm).
+#
+# hidden=224 / gat_layers=3 -> policy 1,221,705, +coordinator 1,475,307
+# DTODRL v2 (gat_hidden=128, layers=3, mlp=256) = 1,383,193
+# ratio = 1.07x, i.e. "same order of magnitude, +6.7%", which is the clean
+# iso-capacity statement.  (hidden=208 gives 1,273,435 = 0.92x if a
+# "fewer parameters" claim is preferred.)
+inherit: conflict_stress_cost_full_v3_anneal.yaml
+
+model:
+  hidden: 224
+  heads: 4
+  gat_layers: 3
+
+ia:
+  fusion_gate_hidden: 96

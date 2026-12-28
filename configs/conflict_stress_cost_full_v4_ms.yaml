@@ -1,0 +1,11 @@
+# Full-v4-MS: Full-v3 + makespan-aware sequential arbitration ordering.
+#
+# Only the coordinator's ready-task processing order changes (most-behind
+# application first).  Environment, reward, PSC and all network shapes are
+# untouched, and no new parameters are introduced, so existing Full-v3
+# checkpoints remain loadable.  Set ia.makespan_aware: false to reproduce
+# Full-v3 behaviour exactly.
+inherit: conflict_stress_cost_full_v3.yaml
+
+ia:
+  makespan_aware: true

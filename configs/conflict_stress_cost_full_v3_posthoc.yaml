@@ -1,0 +1,16 @@
+# v3-generation post-hoc block SR: the full v3 IA stack (joint arbitration +
+# adaptive fusion) with the shaping release mechanism replaced by MARLM-SR
+# style post-hoc layer-block assignment.
+#
+# Why this config exists (review blocker R3-M2b):
+#   The 4.112 row in the main table comes from outputs/marlmsr_seed* whose
+#   checkpoints have fusion_mode=None and joint_arbitration=None, i.e. NO
+#   arbitration at all.  Comparing that row against Full-v3 therefore mixes
+#   "has IA" with "PBRS vs post-hoc".  Holding the v3 arbitration stack fixed
+#   and switching only psc.mode isolates the release mechanism, which is the
+#   actual claim (dense PBRS release vs post-hoc block assignment).
+inherit: conflict_stress_cost_full_v3.yaml
+
+psc:
+  enabled: true
+  mode: posthoc_block

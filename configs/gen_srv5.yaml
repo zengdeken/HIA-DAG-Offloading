@@ -1,0 +1,5 @@
+# Generalization dim 3: unseen server count (training = 3 edge servers).
+inherit: conflict_stress_cost_stable.yaml
+
+env:
+  n_edges: 5

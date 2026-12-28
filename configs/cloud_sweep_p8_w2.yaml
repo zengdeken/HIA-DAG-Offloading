@@ -1,0 +1,7 @@
+# Cloud sensitivity cell: parallelism=8, wan_bw=2 (everything else frozen at the
+# main-table training environment). Evaluation-only config; no retraining.
+inherit: conflict_stress_cost_stable.yaml
+servers:
+  cloud:
+    parallelism: 8
+    wan_bw: 2

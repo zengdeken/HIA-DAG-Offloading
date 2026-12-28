@@ -1,0 +1,5 @@
+# Topology family "gauss" under heavier contention: identical to gen_topo_gauss.yaml
+# except the number of concurrent applications.
+inherit: gen_topo_gauss.yaml
+env:
+  n_apps: 16

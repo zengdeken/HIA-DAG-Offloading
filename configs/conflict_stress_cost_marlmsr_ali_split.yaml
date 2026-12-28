@@ -1,0 +1,6 @@
+# MARLM-SR-MEC baseline (Jang et al., ESWA'25 transfer) trained on the ali
+# TRAIN subset. Identical to configs/conflict_stress_cost_marlmsr.yaml except
+# env.topology_mix. Train with train_psc.py --coordinator none (per config note).
+inherit: conflict_stress_cost_marlmsr.yaml
+env:
+  topology_mix: [ali_v2018_train]

@@ -1,0 +1,21 @@
+inherit: default.yaml
+seed: 0
+# High-concurrency scenario for IA/PSC ablations.
+env:
+  n_apps: 6
+  n_edges: 3
+  tasks_per_app: [8, 12]
+  n_layers: [4, 6]
+servers:
+  queue_limit: 3
+  cloud:
+    f_cloud: 10.0
+    wan_bw: 1.0
+    backhaul_latency: 2.0
+    parallelism: 2
+    queue_limit: 4
+reward:
+  eta: 0.4
+  kappa_cloud: 0.25
+rl:
+  gamma: 0.995

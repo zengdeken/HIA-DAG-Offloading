@@ -1,0 +1,6 @@
+# ali test-subset variant of cloud_sweep_p8_w4.yaml (held-out split experiment).
+# Structures from the 80-job held-out pool; all other env params
+# inherited unchanged from the diamond variant.
+inherit: cloud_sweep_p8_w4.yaml
+env:
+  topology_mix: [ali_v2018_test]

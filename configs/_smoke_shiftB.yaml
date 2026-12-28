@@ -1,0 +1,5 @@
+inherit: conflict_stress_cost_armT_score128x3.yaml
+psc:
+  analytic_value_shift: true
+  warmup_iters: 0
+  shaping_ramp_iters: 0

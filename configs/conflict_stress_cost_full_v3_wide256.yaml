@@ -1,0 +1,14 @@
+# Full-v3 WIDE-256: strict iso-parameter control vs DTODRL v2 (1,383,193).
+# hidden 64 -> 256, gat_layers 2 -> 3 : 111,818 -> 1,592,841 params (14.2x).
+# NOTE: this arm has MORE parameters than DTODRL v2. If Full-v3 wins here but
+# loses at 111K, the reviewer-facing claim becomes "equal parameters, better
+# cost", which is the cleanest possible rebuttal.
+inherit: conflict_stress_cost_full_v3.yaml
+
+model:
+  hidden: 256
+  heads: 4
+  gat_layers: 3
+
+ia:
+  fusion_gate_hidden: 96

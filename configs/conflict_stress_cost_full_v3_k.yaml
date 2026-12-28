@@ -1,0 +1,21 @@
+# armK = armI with the coordinator entropy coefficient restored to 0.005.
+#
+# Why: armI copied DTODRL's *actor* settings wholesale, including setting
+#      coord_ent_coef = 0.01.  But DTODRL has no coordinator -- that 0.01 is
+#      its actor entropy.  Our coordinator (the arbitration scorer) shipped
+#      at coord_ent_coef = 0.005 in full_v3 and in default.yaml.  Doubling the
+#      coordinator's exploration entropy makes the arbitration decisions more
+#      random, which is exactly the kind of instability that shows up as a
+#      huge seed spread.
+#
+#  Evidence for the hypothesis:
+#    armH  (coord_ent_coef 0.005, anneal 240)          -> spread 0.066
+#    armI  (coord_ent_coef 0.01,  constant lr/ent)     -> spread 0.44
+#  armK keeps everything armI got right (constant actor LR so it never
+#  freezes; constant actor entropy 0.01 so it keeps exploring) and only
+#  fixes the coordinator entropy back to the value it was tuned at.
+inherit: conflict_stress_cost_full_v3_dtodrl_sched.yaml
+
+rl:
+  ppo:
+    coord_ent_coef: 0.005

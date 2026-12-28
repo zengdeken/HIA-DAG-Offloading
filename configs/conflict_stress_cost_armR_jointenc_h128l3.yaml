@@ -1,0 +1,8 @@
+# armR: armQ (joint encoder, i.e. ia.detach_backbone: false) on the wider backbone
+# h128 / 3 GAT layers (436,362 params, 3.9x armP).  armL failed with the actor-only
+# gradient; with the coordinator objective now reaching the encoder, capacity should
+# finally pay for itself.
+inherit: conflict_stress_cost_full_v3_dtodrl_sched_h128l3.yaml
+
+ia:
+  detach_backbone: false

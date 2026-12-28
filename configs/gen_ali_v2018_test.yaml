@@ -1,0 +1,8 @@
+# Held-out split experiment (prereg PREREGISTRATION_20261223_ali_split.md):
+# TEST subset of the ali_v2018 library (80 jobs, seed 20261223).
+# Evaluation-only file; training must never reference this config.
+inherit: conflict_stress_cost_stable.yaml
+
+env:
+  topology_mix:
+    - ali_v2018_test

@@ -1,0 +1,9 @@
+# armV = armT (score_head 128x3, the current best recipe) + rollout_episodes 16 -> 32.
+# Motivation: the dominant error term is now run-to-run noise (SD 0.12 over 5-6 runs
+# of the SAME recipe with the SAME pinned env-seed stream), i.e. pure policy-gradient
+# sampling variance.  Doubling the number of episodes per update halves the gradient
+# variance without touching the architecture, the reward, or the evaluation protocol.
+inherit: conflict_stress_cost_armT_score128x3.yaml
+
+rl:
+  rollout_episodes: 32

@@ -1,0 +1,7 @@
+# DTODRL trained on the ali TRAIN subset (300 jobs; held-out split experiment).
+# Mirrors configs/dtodrl_ali.yaml except env.topology_mix; the stage-1
+# pretraining graphs (200 x 50 epochs) are sampled from this same training
+# distribution, so the encoder also only sees the train subset.
+inherit: dtodrl_topo_chain.yaml
+env:
+  topology_mix: [ali_v2018_train]

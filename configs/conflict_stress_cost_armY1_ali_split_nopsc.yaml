@@ -1,0 +1,2 @@
+# Ablation: no shaping term (--no-psc), trained on the ali TRAIN subset.
+inherit: conflict_stress_cost_armY1_ali_split.yaml

@@ -1,0 +1,5 @@
+# armY1 trained on the single topology family "montage" (dedicated model).
+# Identical to conflict_stress_cost_armY1_lrdecay.yaml except env.topology_mix.
+inherit: conflict_stress_cost_armY1_lrdecay.yaml
+env:
+  topology_mix: [montage]

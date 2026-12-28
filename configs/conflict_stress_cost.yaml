@@ -1,0 +1,6 @@
+inherit: conflict_stress.yaml
+
+# Train PPO directly against the paper's weighted-cost objective.
+# R_k = exp(-C_k) is still reported as a QoS/utility metric.
+reward:
+  train_signal: neg_cost

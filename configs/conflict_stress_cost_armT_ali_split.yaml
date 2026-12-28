@@ -1,0 +1,5 @@
+# armT trained on the ali TRAIN subset (300 jobs; held-out split experiment).
+# Identical to conflict_stress_cost_armT_ali.yaml except env.topology_mix.
+inherit: conflict_stress_cost_armT_score128x3.yaml
+env:
+  topology_mix: [ali_v2018_train]

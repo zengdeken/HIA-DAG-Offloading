@@ -1,0 +1,18 @@
+# Dedicated PSC temporal-credit stress test.
+# Keep the frozen Learned-IA / reward / schedule / PSC implementation.
+# Only change the DAG distribution so application rewards arrive after
+# substantially longer dependency horizons.
+inherit: conflict_stress_cost_stable.yaml
+
+env:
+  n_apps: 4
+  n_edges: 3
+  tasks_per_app: [30, 40]
+  n_layers: [10, 14]
+  edge_density: 0.25
+  layer_window: 2
+  topology_mix:
+    - random
+
+servers:
+  queue_limit: 3

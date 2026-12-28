@@ -1,0 +1,7 @@
+# Generalization dim 1: unseen topology family (training distribution = diamond).
+# Same application count, task sizes, servers and resources as training.
+inherit: conflict_stress_cost_stable.yaml
+
+env:
+  topology_mix:
+    - fft

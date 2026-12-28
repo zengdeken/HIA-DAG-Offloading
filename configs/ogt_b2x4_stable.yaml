@@ -1,0 +1,6 @@
+# Baseline trained at the scale of the reduced 2-app x 4-task instances (outputs/optimality_gap/RECORD_BASELINES.md):
+# identical to conflict_stress_cost_stable.yaml except the application count and tasks per application.
+inherit: conflict_stress_cost_stable.yaml
+env:
+  n_apps: 2
+  tasks_per_app: [4, 4]

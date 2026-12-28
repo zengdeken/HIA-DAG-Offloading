@@ -1,0 +1,8 @@
+# armT with topology-diverse training: identical to conflict_stress_cost_armT_score128x3.yaml
+# except that half of the training applications are random layered DAGs (the default.yaml
+# generator). None of the evaluation families is used in training.
+inherit: conflict_stress_cost_armT_score128x3.yaml
+env:
+  topology_mix:
+    - diamond
+    - random

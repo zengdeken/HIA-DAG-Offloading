@@ -1,0 +1,6 @@
+# Ablation MLP-RGD: flat MLP potential encoder, no DAG-edge or
+# server-context structure (tests graph parameterization value).
+inherit: conflict_stress_cost_full_v3.yaml
+
+psc:
+  rgd_backbone: mlp

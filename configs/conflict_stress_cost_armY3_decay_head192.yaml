@@ -1,0 +1,7 @@
+# armY3: armT with (a) the learning rate annealed linearly over the full run (3e-4 -> 3e-5)
+# and (b) the wider coordinator score head (192 x 3). Combines armY1 and armY2.
+inherit: conflict_stress_cost_armY2_head192.yaml
+rl:
+  ppo:
+    lr_end: 3.0e-5
+    coord_lr_end: 3.0e-5

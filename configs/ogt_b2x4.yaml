@@ -1,0 +1,6 @@
+# armT trained at the scale of the reduced instances used in the optimality-gap study:
+# identical to conflict_stress_cost_armT_score128x3.yaml except the application count and tasks per application.
+inherit: conflict_stress_cost_armT_score128x3.yaml
+env:
+  n_apps: 2
+  tasks_per_app: [4, 4]

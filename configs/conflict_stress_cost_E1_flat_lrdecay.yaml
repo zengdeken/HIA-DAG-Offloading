@@ -1,0 +1,7 @@
+# E1 flat ablation under the LR-decay schedule (armY1): adds the linear LR decay
+# (3e-4 -> 3e-5). Everything else identical to conflict_stress_cost_E1_flat.yaml.
+inherit: conflict_stress_cost_E1_flat.yaml
+rl:
+  ppo:
+    lr_end: 3.0e-5
+    coord_lr_end: 3.0e-5

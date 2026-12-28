@@ -1,0 +1,5 @@
+# Topology family "montage" under heavier contention: identical to gen_topo_montage.yaml
+# except the number of concurrent applications.
+inherit: gen_topo_montage.yaml
+env:
+  n_apps: 16

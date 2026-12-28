@@ -1,0 +1,5 @@
+# ali test pool at 16 applications.
+inherit: gen_ali_v2018.yaml
+env:
+  n_apps: 16
+  topology_mix: [ali_v2018_test]

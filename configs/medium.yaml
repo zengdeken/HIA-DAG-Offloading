@@ -1,0 +1,14 @@
+inherit: default.yaml
+seed: 0
+env:
+  n_apps: 10
+  n_edges: 5
+  tasks_per_app: [8, 12]
+  n_layers: [5, 8]
+servers:
+  cloud:
+    parallelism: 5
+    queue_limit: 12
+rl:
+  total_iters: 1500
+  rollout_episodes: 20

@@ -1,0 +1,21 @@
+# Full-v3 WIDE: iso-capacity control for the DTODRL v2 comparison.
+#
+# WHY: DTODRL v2 (gat_hidden=128, heads=3, layers=3, mlp=256) has 1,383,193
+# params. Full-v3 has 111,818. That is a 12.4x capacity gap, and DTODRL
+# v1 (24,185 params) scored 3.856 while v2 (same algorithm, 57x wider)
+# scored 2.398 -- the ONLY change between them was width. So the comparison
+# in the paper is not iso-capacity.
+#
+# This arm changes ONLY the backbone width. Everything else (IA config, PSC,
+# reward, PPO budget, seeds, frozen eval) is inherited unchanged.
+# hidden 64 -> 128 : 111,818 -> 352,776 params (3.2x)
+inherit: conflict_stress_cost_full_v3.yaml
+
+model:
+  hidden: 128
+  heads: 4
+  gat_layers: 2
+
+# The fusion gate reads the backbone embedding; keep its width proportional.
+ia:
+  fusion_gate_hidden: 64

@@ -1,0 +1,25 @@
+# Trace-driven validation configuration (2026-11-13).
+#
+# Purpose: re-run the frozen evaluation with task sizes, data volumes,
+# access-link bandwidth and heterogeneous node speeds taken from four public
+# measurement datasets, instead of uniform synthetic ranges.
+#
+# Sources (all CC BY 4.0, downloaded):
+#   Toczé et al.  Zenodo 3974220  task compute / frame size / arrival gaps
+#   Raca et al.   Zenodo 1219679  LTE downlink (access) + uplink (WAN) traces
+#   Mehran et al. Zenodo 7311294  Jetson Nano / RPi 4 vs x86 speed ratios
+#
+# Topology stays synthetic or standard-workflow: MR-Leo is a 15-stream video
+# pipeline and carries no DAG structure, so it cannot supply one.
+inherit: conflict_stress_cost_full_v3.yaml
+
+env:
+  param_source: realtrace
+  # Path is resolved on the server; params.npz is uploaded alongside the code.
+  realtrace_npz: /root/autodl-tmp/phase4-revised/realtrace_cache/params.npz
+  # Median task = 0.30 Gcycle on a 1 GHz node -> 300 ms local, 37 ms on 8 GHz.
+  realtrace_p50_gcycle: 0.30
+  # Measured single-user rate is 15.21 tasks/s, far above the 4-app/48-64-task
+  # regime.  Down-scale inter-arrival spacing so the offered load matches the
+  # main experiments; reported in Limitations.
+  realtrace_arrival_scale: 0.04

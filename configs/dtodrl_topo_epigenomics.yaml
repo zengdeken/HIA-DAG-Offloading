@@ -1,0 +1,6 @@
+# DTODRL trained on the single topology family "epigenomics": the comparison partner of
+# configs/conflict_stress_cost_armT_topo_epigenomics.yaml. Identical to DTODRL's original
+# training config (conflict_stress_cost_stable.yaml) except env.topology_mix.
+inherit: conflict_stress_cost_stable.yaml
+env:
+  topology_mix: [epigenomics]

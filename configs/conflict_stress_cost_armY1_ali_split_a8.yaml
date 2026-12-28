@@ -1,0 +1,4 @@
+# armY1 + ali TRAIN subset at 8 concurrent applications (a8 component test).
+inherit: conflict_stress_cost_armY1_ali_split.yaml
+env:
+  n_apps: 8

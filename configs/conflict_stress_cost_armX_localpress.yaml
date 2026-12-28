@@ -1,0 +1,8 @@
+# armX: armT + local-queue-pressure injection into the LOCAL occupancy channel.
+# Rationale: D_k losses concentrate in deep deadline violations when tasks pile
+# up locally; the coordinator previously saw only same-epoch provisional load,
+# not the app's standing device-queue backlog.
+inherit: conflict_stress_cost_armT_score128x3.yaml
+
+ia:
+  use_local_pressure: true

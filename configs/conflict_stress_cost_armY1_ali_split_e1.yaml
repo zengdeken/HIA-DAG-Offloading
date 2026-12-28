@@ -1,0 +1,4 @@
+# Ablation E1 flat decoder under armY1 (LR-decay) schedule, ali TRAIN subset.
+inherit: conflict_stress_cost_E1_flat_lrdecay.yaml
+env:
+  topology_mix: [ali_v2018_train]

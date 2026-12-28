@@ -1,0 +1,14 @@
+# armP: armI + far more gradient steps per rollout batch.
+#
+# WHY: measured approx_kl over the whole of armI is 3e-4 .. 3.7e-3, against a
+# target_kl of 1e-2 and an early-stop threshold of 1.5e-2.  The policy is never
+# anywhere near its trust region, i.e. 16 rollouts x 9 epochs = 144 advantages
+# are being turned into only 9 gradient steps (update_epochs 3 x 144/64).  The
+# data budget is the same as DTODRL's, so the cheapest lever is to spend more
+# gradient steps on it, not more rollouts.
+inherit: conflict_stress_cost_full_v3_dtodrl_sched.yaml
+
+rl:
+  ppo:
+    update_epochs: 8       # 3 -> 8
+    minibatch_epochs: 32   # 64 -> 32  (= minibatch size in this implementation)

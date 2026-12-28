@@ -1,0 +1,29 @@
+# armI: DTODRL training schedule, transplanted verbatim.
+#
+# DTODRL (experiments/train_dtodrl.py:181-184) runs stage-2 PPO with
+#     lr=3e-4,  lr_end=None      -> constant for all 300 iterations
+#     ent=0.01, ent_coef_end=None -> constant
+# i.e. it never anneals and therefore never has a frozen tail.
+#
+# Our trainer cannot express "no endpoint"; _scheduled_value_iter() linearly
+# interpolates between the value and its *_end twin.  Setting the twin equal to
+# the value makes that interpolation a no-op, which is exactly constant.
+#
+# Inherited chain: conflict_stress_cost.yaml <- ..._stable.yaml
+#   <- ..._full_v3.yaml <- (this file)
+inherit: conflict_stress_cost_full_v3.yaml
+
+rl:
+  ppo:
+    lr: 3.0e-4
+    lr_end: 3.0e-4
+    ent_coef: 0.01
+    ent_coef_end: 0.01
+    anneal_iters: 300
+    coord_lr: 3.0e-4
+    coord_lr_end: 3.0e-4
+    coord_ent_coef: 0.01
+
+ia:
+  anneal_iters: 300
+  coord_anneal_iters: 300

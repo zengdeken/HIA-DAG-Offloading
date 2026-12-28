@@ -1,0 +1,5 @@
+# Sweep: deadline tightness range [0.8, 1.2]
+inherit: conflict_stress_cost_stable.yaml
+
+env:
+  deadline_tightness: [0.8, 1.2]

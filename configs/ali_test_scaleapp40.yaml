@@ -1,0 +1,6 @@
+# ali test-subset variant of scaleapp40.yaml (held-out split experiment).
+# Structures from the 80-job held-out pool; all other env params
+# inherited unchanged from the diamond variant.
+inherit: scaleapp40.yaml
+env:
+  topology_mix: [ali_v2018_test]

@@ -1,0 +1,46 @@
+# Autoregressive-Seq: the null model for intention-arbitration (2026-11-12).
+#
+# WHY THIS BASELINE EXISTS
+#   The strongest attack on C1 is "your sequential joint arbitration is just
+#   an autoregressive decoder with a capacity mask."  This arm answers it by
+#   holding the actor, the DAG-aware order, the capacity mask, the provisional
+#   capacity accounting, the PPO budget and the seeds fixed, and removing ONLY
+#   the learned coordinator score head:
+#
+#       residual_scale_start = residual_scale_end = 0.0
+#       prior_weight_start   = prior_weight_end   = 1.0
+#       intention_anchor                          = 0.0
+#
+#   Then `_joint_row_scores` returns exactly the actor's masked logits, and
+#   `_sample_action` samples from softmax(actor logits | feasible actions).
+#   Sequentially, each later task sees the capacity already consumed by the
+#   earlier ones in the same epoch.  This is autoregressive decoding driven by
+#   the shared actor, i.e. the natural, strong null model.
+#
+# FAIRNESS
+#   Identical to Full-v3 in: environment, reward.train_signal=neg_cost,
+#   300 iters x 16 rollouts, seeds {0..4}, iter0300 checkpoint, frozen eval
+#   (200 held-out, test_seed 2000003, greedy).
+#   Identical to Full-v3 in PSC as well (lambda=0.5, mode=pbrs), so the
+#   contrast isolates the coordinator, not the shaping.
+#
+#   NOTE: fusion is intentionally NOT adaptive here.  With adaptive fusion the
+#   coordinator still contributes through the gate, which would reintroduce
+#   the component under test.
+inherit: conflict_stress_cost_full_v3.yaml
+
+ia:
+  joint_arbitration: true
+  joint_all_ready: true
+
+  # Fixed-scale fusion pinned to "actor only".
+  fusion_mode: fixed_scale
+  prior_weight_start: 1.0
+  prior_weight_end: 1.0
+  residual_scale_start: 0.0
+  residual_scale_end: 0.0
+  intention_anchor: 0.0
+
+  # The score head receives no gradient in this arm; anneal its lr to zero so
+  # it cannot drift through the entropy term or any auxiliary loss.
+  coord_ent_coef: 0.0

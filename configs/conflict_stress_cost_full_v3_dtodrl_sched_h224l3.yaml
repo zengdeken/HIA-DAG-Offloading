@@ -1,0 +1,7 @@
+inherit: conflict_stress_cost_full_v3_dtodrl_sched.yaml
+model:
+  hidden: 224
+  heads: 4
+  gat_layers: 3
+ia:
+  fusion_gate_hidden: 96

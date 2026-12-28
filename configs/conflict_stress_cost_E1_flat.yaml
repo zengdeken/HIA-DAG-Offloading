@@ -1,0 +1,9 @@
+# E1 flat ablation: no intention stage in decision or gradient.
+# prior_weight 0 and anchor 0 remove the actor branch from the arbitration
+# score entirely; the coordinator score alone decides.
+inherit: conflict_stress_cost_armT_score128x3.yaml
+
+ia:
+  prior_weight_start: 0.0
+  prior_weight_end: 0.0
+  intention_anchor: 0.0

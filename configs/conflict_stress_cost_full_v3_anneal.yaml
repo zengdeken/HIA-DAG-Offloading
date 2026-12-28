@@ -1,0 +1,27 @@
+# Full-v3 + annealing-horizon repair (diagnostic arm "D").
+#
+# Inherited chain: conflict_stress_cost.yaml <- conflict_stress_cost_stable.yaml
+#   <- conflict_stress_cost_full_v3.yaml <- (this file)
+#
+# PROBLEM: conflict_stress_cost_stable.yaml sets
+#     rl.ppo.anneal_iters: 64       # actor LR 2e-4 -> 2e-5
+#     ia.anneal_iters: 64
+# with the comment "Equivalent to the old 80-iteration run reaching its
+# endpoint around iteration 64".  That comment describes a 80-iteration budget.
+# Every current run uses 300 iterations, and neither full_v3 nor its children
+# override these keys, so the actor LR and the entropy coefficient reach their
+# floors by iteration ~75 and the remaining ~225 iterations (79% of the budget)
+# run at near-zero gradient.  DTODRL holds lr=3e-4 / ent=0.01 constant for its
+# whole run.
+#
+# FIX: restore the fractional intent (finish annealing at 80% of training) as an
+# absolute step count for a 300-iteration budget: 0.80 * 300 = 240.
+inherit: conflict_stress_cost_full_v3.yaml
+
+rl:
+  ppo:
+    anneal_iters: 240
+
+ia:
+  anneal_iters: 240
+  coord_anneal_iters: 240

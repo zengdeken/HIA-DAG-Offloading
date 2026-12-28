@@ -1,0 +1,7 @@
+# Sweep: server queue capacity = 2
+inherit: conflict_stress_cost_stable.yaml
+
+servers:
+  queue_limit: 2
+  cloud:
+    queue_limit: 2

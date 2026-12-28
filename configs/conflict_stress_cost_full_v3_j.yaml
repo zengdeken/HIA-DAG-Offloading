@@ -1,0 +1,28 @@
+# armJ: decouple LR from entropy annealing.
+#
+# Evidence that motivated it:
+#   armH (anneal 240, ent 0.015->0.002): makespan 8.600 -- the only arm that
+#        beat DTODRL (8.794); but LR bottoms out at 240 and the tail walks.
+#   armI (LR constant 3e-4, ent constant 0.01): seed0 reached 2.3676 (vs DTODRL
+#        2.3529, +0.6%) and energy 25.24 (3.3% below DTODRL), i.e. parity;
+#        but seed1 collapsed to 2.8068 with makespan 10.46 because a
+#        permanently high entropy keeps diluting the schedule.
+# =>
+#   keep LR high so the policy can keep learning (armI's win), but let the
+#   entropy decay so the schedule sharpens late (armH's makespan win).
+inherit: conflict_stress_cost_full_v3.yaml
+
+rl:
+  ppo:
+    lr: 3.0e-4
+    lr_end: 3.0e-4          # constant
+    ent_coef: 0.01
+    ent_coef_end: 0.002     # decays: 0.01 -> 0.002 across the run
+    anneal_iters: 300
+    coord_lr: 3.0e-4
+    coord_lr_end: 3.0e-4
+    coord_ent_coef: 0.01
+
+ia:
+  anneal_iters: 300
+  coord_anneal_iters: 300

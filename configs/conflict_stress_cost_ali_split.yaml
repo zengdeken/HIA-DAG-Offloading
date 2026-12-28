@@ -1,0 +1,6 @@
+# Shared env config for learned-baseline training on the ali TRAIN subset
+# (300 jobs; held-out split experiment). Same protocol as
+# conflict_stress_cost_stable.yaml; only env.topology_mix differs.
+inherit: conflict_stress_cost_stable.yaml
+env:
+  topology_mix: [ali_v2018_train]

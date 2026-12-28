@@ -1,0 +1,140 @@
+# HGA-SR-MARL revised default configuration
+seed: 0
+
+runtime:
+  torch_num_threads: 1
+  torch_num_interop_threads: 1
+
+env:
+  n_apps: 5
+  n_edges: 3
+  tasks_per_app: [8, 12]
+  n_layers: [4, 6]
+  edge_density: 0.35
+  layer_window: 2
+  cycles_range: [0.2, 1.5]
+  input_size_range: [0.5, 4.0]
+  edge_data_range: [0.2, 3.0]
+  deadline_tightness: [1.5, 2.5]
+  topology_mix:
+    - random
+
+device:
+  f_local: 1.0
+  e_local_per_gcycle: 1.0
+  p_tx: 0.5
+
+servers:
+  f_edge_range: [4.0, 8.0]
+  bw_edge_range: [10.0, 30.0]
+  inter_edge_bw: 50.0
+  queue_limit: 5
+
+  cloud:
+    f_cloud: 14.0
+    wan_bw: 4.0
+    backhaul_latency: 0.55
+    parallelism: 2
+    queue_limit: 6
+
+reward:
+  alpha: 1.0
+  beta: 0.35
+  lambda_ddl: 1.0
+  eta: 0.20
+  kappa_cloud: 0.06
+
+model:
+  hidden: 64
+  heads: 4
+  gat_layers: 2
+
+evaluation:
+  # All training seeds use the same deterministic validation DAG sequence.
+  seed: 1000003
+
+  # Evaluate the untrained policy at iteration 0.
+  at_start: true
+
+checkpoint:
+  # Save periodic checkpoints every 25 training iterations.
+  every: 25
+
+rl:
+  gamma: 0.995
+  gae_lambda: 0.95
+
+  total_iters: 1000
+  rollout_episodes: 16
+
+  eval_every: 25
+  eval_episodes: 20
+  log_every: 1
+
+  ppo:
+    # Linear learning-rate annealing: 2e-4 -> 2e-5.
+    lr: 0.0002
+    lr_end: 0.00002
+
+    clip: 0.2
+    vf_coef: 0.5
+
+    # Linear entropy annealing: 0.015 -> 0.002.
+    ent_coef: 0.015
+    ent_coef_end: 0.002
+
+    # Finish LR and entropy annealing at 80% of total training.
+    anneal_frac: 0.80
+
+    max_grad_norm: 0.5
+    update_epochs: 3
+
+    # Current implementation treats this as PPO minibatch size
+    # measured in decision records.
+    minibatch_epochs: 64
+
+    target_kl: 0.01
+
+ia:
+  enabled: true
+
+  # Heuristic-IA exploration (ablation baseline).
+  epsilon_start: 0.30
+  epsilon_end: 0.02
+
+  # Learned-IA stochastic matching temperature.
+  temperature_start: 1.0
+  temperature_end: 0.35
+  anneal_frac: 0.80
+  coord_coef: 1.0
+  coord_ent_coef: 0.005
+
+  # Coordinator gets a slower-decaying learning-rate schedule because
+  # arbitration decisions are much sparser than actor intentions.
+  coord_lr: 0.0003
+  coord_lr_end: 0.0001
+  coord_anneal_frac: 1.0
+
+  # Residual learned arbitration starts close to a DAG/cost-aware prior, then
+  # gradually lets the neural residual dominate more of the ranking.
+  prior_weight_start: 1.5
+  prior_weight_end: 0.5
+  residual_scale_start: 0.10
+  residual_scale_end: 1.00
+  detach_backbone: true
+
+psc:
+  enabled: true
+  potential_lr: 0.0003
+  potential_epochs: 4
+
+  # Number of trajectories per potential-regression minibatch.
+  potential_minibatch: 4
+
+  potential_every: 2
+  warmup_iters: 30
+
+  # After RGD warm-up, linearly ramp PBRS instead of abruptly enabling it.
+  shaping_ramp_iters: 50
+  shaping_coef: 0.5
+  app_reward_coef: 1.0

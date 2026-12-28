@@ -1,0 +1,13 @@
+# Full-v5-ORD: learned sequential arbitration order.
+#
+# Background: DTODRL's Node Head samples "which ready node next" and puts that
+# log-probability inside the policy gradient, so its ordering is optimised.
+# The historical `_joint_order` is a fixed heuristic (slack, criticality, tid)
+# that never touches the loss, and Full-v4-MS only replaced it with another
+# fixed key (app-behindness), which is why it failed.  This arm keeps every
+# other mechanism identical and makes the order a sampled permutation with a
+# Plackett-Luce likelihood entering the PPO objective.
+inherit: conflict_stress_cost_full_v3.yaml
+
+ia:
+  learned_order: true

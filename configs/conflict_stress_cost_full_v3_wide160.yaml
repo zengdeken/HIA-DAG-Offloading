@@ -1,0 +1,13 @@
+# Full-v3 WIDE-160: closer iso-capacity control vs DTODRL v2 (1,383,193 params).
+# hidden 64 -> 160, gat_layers 2 -> 3 : 111,818 -> 626,889 params (5.6x).
+# Only backbone width/depth changed; IA, PSC, reward, PPO budget, seeds,
+# and the frozen evaluation protocol are inherited unchanged.
+inherit: conflict_stress_cost_full_v3.yaml
+
+model:
+  hidden: 160
+  heads: 4
+  gat_layers: 3
+
+ia:
+  fusion_gate_hidden: 64

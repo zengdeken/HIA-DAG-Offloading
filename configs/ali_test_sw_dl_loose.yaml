@@ -1,0 +1,6 @@
+# ali test-subset variant of sw_dl_loose.yaml (held-out split experiment).
+# Structures from the 80-job held-out pool; all other env params
+# inherited unchanged from the diamond variant.
+inherit: sw_dl_loose.yaml
+env:
+  topology_mix: [ali_v2018_test]

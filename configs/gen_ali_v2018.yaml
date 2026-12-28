@@ -1,0 +1,9 @@
+# Real production DAG structures (Alibaba cluster-trace-v2018, batch_task.csv).
+# One real job per application: dependency structure and parallelism from the
+# production trace; task compute/data volumes from the benchmark distributions
+# (the trace contains no inter-task data volumes -- disclosed in the paper).
+inherit: conflict_stress_cost_stable.yaml
+
+env:
+  topology_mix:
+    - ali_v2018

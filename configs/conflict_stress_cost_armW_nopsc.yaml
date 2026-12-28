@@ -1,0 +1,16 @@
+# armW: armT with potential-based shaping switched OFF.
+#
+# Motivation: the PSC/lambda ablation (outputs/dumps/psc_report.md) shows that
+# in the same lineage, shaping at the shipped default (coef 0.5) is worse than
+# no shaping on every seed (2.9323 vs 2.6740 run-level mean, 5/5 seeds), and
+# every coef > 0 was worse than 0. armT still inherits coef 0.5, so this arm
+# tests whether that finding transfers to the final architecture.
+#
+# NOTE: psc.enabled below is documentation only -- train_psc.py passes
+# enabled=(not args.no_psc) and that keyword wins over the config, so the run
+# must be launched with --no-psc.
+inherit: conflict_stress_cost_armT_score128x3.yaml
+
+psc:
+  enabled: false
+  shaping_coef: 0.0

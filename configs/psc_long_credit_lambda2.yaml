@@ -1,0 +1,4 @@
+inherit: psc_long_credit.yaml
+
+psc:
+  shaping_coef: 2.0

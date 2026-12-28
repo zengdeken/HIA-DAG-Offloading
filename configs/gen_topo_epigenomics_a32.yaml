@@ -1,0 +1,5 @@
+# Topology family "epigenomics" under heavier contention: identical to gen_topo_epigenomics.yaml
+# except the number of concurrent applications.
+inherit: gen_topo_epigenomics.yaml
+env:
+  n_apps: 32

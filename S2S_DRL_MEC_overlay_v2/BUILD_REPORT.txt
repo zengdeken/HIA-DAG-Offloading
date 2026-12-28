@@ -1,0 +1,23 @@
+S2S-DRL-MEC strong baseline overlay v2
+
+Reference upload:
+  RLTaskOffloading-master.zip
+  SHA256: e7fb488ad0b3a52b0dc1c2017fd96d23820314fa5bba7adc8f24797c3af8e01b
+
+Validation performed before packaging:
+  - Python syntax check: PASS
+  - S2S policy unit tests: 3 passed
+  - sampled-action old/new log-prob consistency: PASS
+  - action-mask enforcement: PASS
+  - deterministic greedy action test: PASS
+  - gradient-flow test: PASS
+  - tiny end-to-end training on recovered MEC-DAG project interface: PASS
+  - tiny checkpoint load + held-out-style evaluation: PASS
+  - safe installer refuses target-file overwrite: implemented
+
+Important:
+  The exact latest nine project source ZIPs from the earlier conversation are no
+  longer mounted in the current runtime. The overlay was therefore validated
+  against the recovered project interface plus the interface details already
+  established in the conversation. Run the provided smoke test on the current
+  server checkout before any formal 300x5 experiment.

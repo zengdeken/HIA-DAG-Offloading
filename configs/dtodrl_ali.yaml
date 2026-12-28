@@ -1,0 +1,5 @@
+# DTODRL trained on real production DAG structures (Alibaba v2018).
+# Mirrors configs/dtodrl_topo_chain.yaml except env.topology_mix.
+inherit: dtodrl_topo_chain.yaml
+env:
+  topology_mix: [ali_v2018]

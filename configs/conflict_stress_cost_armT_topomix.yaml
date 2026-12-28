@@ -1,0 +1,6 @@
+# armTMix: armT trained on a mixture of topology families (the training diamond plus
+# the five evaluation families), so that those families are seen during training.
+# Identical to conflict_stress_cost_armT_score128x3.yaml except env.topology_mix.
+inherit: conflict_stress_cost_armT_score128x3.yaml
+env:
+  topology_mix: [diamond, chain, fft, gauss, montage, epigenomics]

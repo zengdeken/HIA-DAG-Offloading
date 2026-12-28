@@ -1,0 +1,20 @@
+inherit: conflict_stress_cost.yaml
+
+# Minimal stability diagnostic: no new module, only fixed schedules and a
+# conservative learned-residual range.
+rl:
+  ppo:
+    # Equivalent to the old 80-iteration run reaching its endpoint around
+    # iteration 64, but now independent of --iters.
+    anneal_iters: 64
+
+ia:
+  anneal_iters: 64
+  coord_anneal_iters: 80
+
+  # Keep the structural prior dominant for this diagnostic.  The neural head
+  # remains a bounded correction rather than fully taking over the ranking.
+  prior_weight_start: 1.5
+  prior_weight_end: 1.0
+  residual_scale_start: 0.10
+  residual_scale_end: 0.35

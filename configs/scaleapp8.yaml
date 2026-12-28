@@ -1,0 +1,5 @@
+# cross-scale probe: n_apps=8, 3 edge servers (latency curve).
+inherit: conflict_stress_cost_full_v3_dtodrl_sched_grad.yaml
+env:
+  n_apps: 8
+  n_edges: 3

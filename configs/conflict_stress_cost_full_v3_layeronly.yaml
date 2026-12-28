@@ -1,0 +1,6 @@
+# Ablation Layer-only: beta_i fixed uniform within each layer
+# (credit decomposition stops at layer granularity).
+inherit: conflict_stress_cost_full_v3.yaml
+
+psc:
+  potential_uniform_beta: true

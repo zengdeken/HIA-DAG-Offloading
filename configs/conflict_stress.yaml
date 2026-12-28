@@ -1,0 +1,18 @@
+# Debug stress scenario for Intention-Arbitration.
+# Inherits the existing conflict configuration but forces wide DAG layers.
+inherit: conflict.yaml
+
+env:
+  # Keep this moderate for debugging runtime.
+  n_apps: 4
+  n_edges: 3
+
+  # A diamond DAG has one source, a very wide middle layer, and one sink.
+  # With 12-16 tasks/app, the middle ready set has 10-14 tasks.
+  tasks_per_app: [12, 16]
+  topology_mix:
+    - diamond
+
+servers:
+  # Keep the same physical queue limit first. Do not change two things at once.
+  queue_limit: 3

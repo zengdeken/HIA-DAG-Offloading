@@ -1,0 +1,9 @@
+# Held-out split experiment (prereg PREREGISTRATION_20261223_ali_split.md):
+# TRAIN subset of the ali_v2018 library (300 jobs, seed 20261223).
+# Same parameter distributions as gen_ali_v2018.yaml; only the structure
+# library differs.
+inherit: conflict_stress_cost_stable.yaml
+
+env:
+  topology_mix:
+    - ali_v2018_train

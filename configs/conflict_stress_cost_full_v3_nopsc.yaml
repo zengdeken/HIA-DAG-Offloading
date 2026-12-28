@@ -1,0 +1,13 @@
+# v3-generation PSC ablation: identical Full-v3 stack with PSC DISABLED.
+#
+# Why this config exists (review blocker R3-M2):
+#   The original lambda=0 point (outputs/formal300/ia) is a Full-v2 checkpoint
+#   (fusion_mode=None, joint_arbitration=None).  Comparing it against
+#   Full-v3-fixed (2.748) confounds the PSC effect with the v2->v3 IA upgrade.
+#   This config holds the ENTIRE v3 stack fixed (joint arbitration + adaptive
+#   scale-balanced fusion + identical PPO/PSC hyper-parameters) and removes
+#   only the shaping signal, so the delta vs Full-v3-fixed isolates PSC.
+inherit: conflict_stress_cost_full_v3.yaml
+
+psc:
+  enabled: false

@@ -1,0 +1,5 @@
+# Real production DAG structures at 8 concurrent applications.
+inherit: gen_ali_v2018.yaml
+
+env:
+  n_apps: 8

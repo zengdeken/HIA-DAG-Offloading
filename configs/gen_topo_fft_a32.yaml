@@ -1,0 +1,5 @@
+# Topology family "fft" under heavier contention: identical to gen_topo_fft.yaml
+# except the number of concurrent applications.
+inherit: gen_topo_fft.yaml
+env:
+  n_apps: 32

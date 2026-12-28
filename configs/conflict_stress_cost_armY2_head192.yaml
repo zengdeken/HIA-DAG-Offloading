@@ -1,0 +1,5 @@
+# armY2: armT with a wider coordinator score head (192 x 3 instead of 128 x 3).
+# Everything else is identical to armT.
+inherit: conflict_stress_cost_armT_score128x3.yaml
+ia:
+  score_hidden: 192

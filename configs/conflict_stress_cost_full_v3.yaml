@@ -1,0 +1,45 @@
+# Full-v3 override
+#
+# Inherit your CURRENT Full-v2 stable config.  If your project uses a different
+# inheritance key, keep the values below and merge them into that file.
+inherit: conflict_stress_cost_stable.yaml
+
+ia:
+  # Keep every Full-v2 capability unchanged.
+  joint_arbitration: true
+  joint_all_ready: true
+  use_candidate_features: true
+  use_provisional_load: true
+  detach_backbone_for_coordinator: true
+
+  # Full-v3: remove fixed-scale prior suppression.
+  fusion_mode: adaptive_scale_balanced
+  fusion_gate_hidden: 32
+  fusion_gate_init: 0.50
+  fusion_gate_min: 0.05
+  fusion_gate_max: 0.95
+  fusion_logit_z_clip: 6.0
+  fusion_detach_actor_for_gate: true
+
+  # IMPORTANT: v3 does NOT use these old Full-v2 fusion schedules.
+  # Leave them unused in code rather than trying to tune them.
+  # prior_weight_start:
+  # prior_weight_end:
+  # residual_scale_start:
+  # residual_scale_end:
+
+  # Keep the coordinator learning at a non-zero floor.
+  coord_anneal_iters: 120
+
+rl:
+  ppo:
+    # Keep the same PPO budget/settings as Full-v2.
+    # These are repeated only as a reminder; let inheritance win if identical.
+    coord_lr: 0.0003
+    coord_lr_end: 0.0001
+    coord_ent_coef: 0.005
+    target_kl: 0.01
+
+psc:
+  # DO NOT change PSC when testing Full-v3.
+  shaping_coef: 0.5

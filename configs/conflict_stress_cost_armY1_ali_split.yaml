@@ -1,0 +1,6 @@
+# armY1 (lr 3e-4 -> 3e-5 linear decay) trained on the ali TRAIN subset
+# (300 jobs; held-out split experiment; hedge for the main-protocol decision).
+# Identical to conflict_stress_cost_armY1_lrdecay.yaml except env.topology_mix.
+inherit: conflict_stress_cost_armY1_lrdecay.yaml
+env:
+  topology_mix: [ali_v2018_train]

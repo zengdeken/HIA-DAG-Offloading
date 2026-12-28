@@ -1,0 +1,7 @@
+# armY1: armT with the learning rate annealed linearly over the full run (3e-4 -> 3e-5)
+# for both the actor and the coordinator. Everything else is identical to armT.
+inherit: conflict_stress_cost_armT_score128x3.yaml
+rl:
+  ppo:
+    lr_end: 3.0e-5
+    coord_lr_end: 3.0e-5
